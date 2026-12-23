@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fffcf6">
-<meta name="description" content="跟著汪汪探索身體地圖。依部位查詢成人物理治療運動、常見疾病、骨科理學檢查與英文肌肉骨骼解剖，24 項動畫跟練與 40 條肌肉的英文解剖圖、起止點、功能、神經支配、放鬆和強化動作，另提供 MMT 與 ROM 英文評估動畫。">
+<meta name="description" content="跟著汪汪探索身體地圖。依部位查詢成人物理治療運動、常見疾病、骨科理學檢查與英文肌肉骨骼解剖，24 項動畫跟練與 40 條肌肉的英文解剖圖、起止點、功能、神經支配、放鬆和強化動作，另提供 MMT、ROM 英文評估動畫與臨床專業人員用的 Joint Mobilization 關節鬆動術示範。">
 <title>汪汪復健室｜臨床物理治療身體地圖</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffdc70' rx='17'/%3E%3Cg fill='%23483327'%3E%3Cellipse cx='12' cy='25' rx='6' ry='8'/%3E%3Cellipse cx='25' cy='15' rx='6' ry='8'/%3E%3Cellipse cx='40' cy='15' rx='6' ry='8'/%3E%3Cellipse cx='52' cy='25' rx='6' ry='8'/%3E%3Cpath d='M32 27C23 27 23 35 17 39S12 58 24 55Q32 51 40 55C52 58 55 45 47 39S41 27 32 27'/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -724,6 +724,85 @@ dialog::backdrop{background:#3b291e61;backdrop-filter:blur(3px)}
  .roLive{min-height:104px}
 }
 
+/* Joint mobilization directory, synchronized views and range selector */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tabs button{flex-direction:row;font-size:15px;padding:5px 1px;gap:5px;letter-spacing:0;min-height:43px}
+.tabs #tab5{font-size:15px}
+#jmResults .roCluster{margin-top:18px}
+.jmCluster .roSelect>.ico{margin-left:auto;flex:none}
+.jmCluster .roPreview{background:#fff4da}
+.jmPlayer{background:#f3f9f5}
+.jmPlayer .labArt,.jmViews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.jmViews{font:14px var(--round);-webkit-text-stroke:.28px;color:#37584d;text-align:center;padding:10px 7px 0}
+.jmPlayer .labArt{padding:3px 7px;height:auto}
+.jmPlayer .labArt svg{width:100%;height:auto;border-radius:12px;background:#fff7e5;display:block}
+.jmPlayer .labArt svg+svg{background:#fffefa}
+.jmLegend,.jmGrades,.jmLegend span,.jmLinks button{display:flex;align-items:center}
+.jmLegend{justify-content:center;gap:8px 15px;flex-wrap:wrap;font-size:14px;padding:6px 8px 9px}
+.jmLegend span{gap:6px}
+.jmLegend span:before{content:'';width:12px;height:12px;border-radius:50%;background:#b4e6d5;border:1.5px solid #146953}
+.jmLegend span+span:before{background:#ffb59a;border-color:#b13c25}
+.jmGrades{padding:9px 14px;gap:7px;border-top:1px dashed #a7ccbd}
+.jmGrades button,.jmGrades strong,.jmRead strong,.jmGuide dt{font:16px/1.3 var(--round);-webkit-text-stroke:.48px}
+.jmGrades strong{margin-right:auto}
+.jmGrades button{min-height:36px;width:14%;background:white;border:1px solid #c1cfc8;border-radius:11px}
+.jmGrades [aria-pressed=true]{background:var(--butter);border-color:var(--ink);box-shadow:0 2px var(--ink)}
+.jmGrades button:hover,.jmLinks button:hover{background:#ffecb5}
+.jmScale{margin:6px 22px 0;position:relative;height:33px}
+.jmScale div{background:linear-gradient(90deg,#b6ddcd 60%,#f5d4b0 60%);height:10px;border-radius:8px}
+.jmScale div:after{content:'';position:absolute;top:-3px;left:60%;height:16px;border-left:2px dashed #885834}
+.jmScale span,.jmScale i,.jmScale small{position:absolute}
+.jmScale span{top:-1px;height:12px;background:#509c80;border-radius:5px;border:1px solid #26624d}
+.jmScale i{width:17px;height:17px;top:-4px;background:#ffba7e;border:2px solid var(--ink);border-radius:50%;transform:translateX(-50%);z-index:1}
+.jmScale small{top:14px;left:0;color:#695348;font:13px var(--sans)}
+.jmScale small:nth-of-type(2){left:60%;transform:translateX(-50%)}
+.jmScale small:last-child{left:auto;right:0}
+.jmRead{padding:6px 15px 11px;font:15px/1.45 var(--sans);min-height:86px}
+.jmRead strong{display:block;margin-bottom:4px;color:#16614d}
+.jmLinks{display:grid;gap:6px;margin:10px 0 16px}
+.jmLinks button{gap:9px;background:#eef7f1;border:1px solid #cbded4;border-radius:12px;padding:11px 13px;font:15px/1.4 var(--sans);text-align:left}
+.jmLinks .ico:last-child{margin-left:auto;width:16px}
+.jmFacts>div:nth-child(n) dt:before{display:none}
+.jmGuide{padding:0 14px;background:#fff8e7;border-radius:15px}
+.jmGuide>div{padding:12px 0}
+.jmGuide>div+div{border-top:1px dashed #dfc9ab}
+.jmGuide dd{margin:4px 0 0;font:15px/1.55 var(--sans)}
+@media(min-width:831px) and (max-width:1120px),(max-width:480px){
+ .tabs button,.tabs #tab5{flex-direction:column;font-size:14px;gap:3px;min-height:54px}
+ .tabs .ico{width:18px;height:18px}
+}
+@media(max-width:540px){
+ .jmGrades{gap:5px;padding:8px}
+ .jmGrades strong{font-size:14px}
+ .jmPlayer .labArt{padding:3px}
+ .jmViews,.jmPlayer .labArt{gap:3px}
+ .jmRead{font-size:14px;padding:6px 10px 9px}
+ .jmRead strong{font-size:15px}
+ .jmLegend{gap:5px 10px;font-size:13px}
+ .jmViews{font-size:13px}
+ .jmLegend span:before{width:9px;height:9px}
+ .jmScale{margin-inline:14px}
+}
+@media(max-width:374px){
+ .tabs #tab5{font-size:12px}
+ .tabs{gap:4px}
+ .jmGrades strong{max-width:65px}
+ .roTop button[data-do=mobilization]{font-size:13px;padding:8px}
+ .roTop button[data-do=mobilization] .ico{display:none}
+ .jmPlayer .mmPhases button{font-size:12px;padding-inline:1px}
+}
+.jmViews{padding-top:5px}
+.jmViews button,.jmLegend b{display:flex;align-items:center;justify-content:center;gap:5px;min-height:34px;font:inherit;border-radius:10px}
+.jmViews button[aria-pressed=true]{background:#cae9db}
+.jmViews button:hover{box-shadow:inset 0 0 0 1px #86bda7}
+.jmViews .ico{width:16px;height:16px}
+.jmPlayer:is([data-zoom="0"],[data-zoom="1"]) .labArt{display:flex;justify-content:center}
+.jmPlayer:is([data-zoom="0"],[data-zoom="1"]) .labArt svg{max-width:470px}
+.jmPlayer[data-zoom="0"] .labArt svg+svg,.jmPlayer[data-zoom="1"] .labArt svg:first-child{display:none}
+.jmLegend b{min-height:auto;color:#a43421;font-weight:600}
+@media(max-width:374px){.jmViews button{font-size:12px;gap:3px;padding:1px}.jmViews .ico{width:14px}}
+
+
 </style>
 </head>
 <body>
@@ -968,7 +1047,37 @@ const links={
  "rgE172": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=172",
  "rgE173": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=173",
  "rgE174": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=174",
- "rgE176": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=176"
+ "rgE176": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=176",
+ "jGrades": "https://api.pageplace.de/preview/DT0400.9781040143476_A49202817/preview-9781040143476_A49202817.pdf#page=29",
+ "jFrozen": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4483405/",
+ "jSafety": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=545",
+ "jConcept": "https://fadavisat.mhmedical.com/content.aspx?bookid=3279&sectionid=273202352",
+ "jScale": "https://media.lanecc.edu/users/howardc/PTA104/104Shoulder14/104Shoulder142.html",
+ "jNeck": "https://pubmed.ncbi.nlm.nih.gov/36099171/",
+ "jCPA": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5022215/",
+ "jUPA": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7989325/",
+ "jTPA": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8183563/",
+ "jLPA": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4843372/",
+ "jLStudy": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2874768/",
+ "jSH": "https://www.atsu.edu/ncoppe/wp-content/uploads/2025/03/DX-Upper-Extremity-Somatic-Dysfunction.pdf#page=3",
+ "jRot": "https://pubmed.ncbi.nlm.nih.gov/17416123/",
+ "jElbow": "https://download.lww.com/downloads/thePoint/9780781741354_Hall/Image_Bank/pdf/0350_ch_07-box9.pdf#page=1",
+ "jCarp": "https://phcn-online.com/intervention/joint-mobilization-wrist-hand-part1/",
+ "jHand": "https://phcn-online.com/intervention/joint-mobilization-wrist-hand-part-2/",
+ "jHip": "https://www.orthopt.org/uploads/OP_v29No1_FINAL_WEB.pdf#page=11",
+ "jKnee": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5095937/",
+ "jPatella": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3535126/",
+ "jTalus": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10426316/",
+ "jST": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6602390/",
+ "jFore": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5159641/",
+ "jFF": "https://ijspt.org/wp-content/uploads/2021/01/2017_V12N7.pdf#page=134",
+ "jMTP": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11911532/",
+ "jToe": "https://phcn-online.com/intervention/joint-mobilization-ankle-foot-part-2/",
+ "jE551": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=551",
+ "jE552": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=552",
+ "jE553": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=553",
+ "jE554": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=554",
+ "jE555": "https://med.emory.edu/departments/rehabilitation-medicine/_documents/competencies_criteria_manual.pdf#page=555"
 };
 // Each entry supplies the card text, expanded teaching points, and its source keys.
 const parts={
@@ -2050,6 +2159,304 @@ function romGroup(key,joint,rig,view,position,stable,axis,fixed,moving,refs,note
 }
 romLibrary.sort((a,b)=>Object.keys(parts).indexOf(a.key)-Object.keys(parts).indexOf(b.key));
 
+// Clinical teaching examples. A direction is linked to a motion to reassess,
+// never to an automatic prescription. The animation uses no force or dose units.
+Object.assign(sourceLabels,{
+ "jGrades": "Joint Mobilization Techniques · Graded oscillations",
+ "jFrozen": "Frozen shoulder · Comparison of mobilization techniques",
+ "jSafety": "Emory Rehabilitation Medicine · Safety screening",
+ "jConcept": "Kisner et al. · Peripheral joint mobilization",
+ "jScale": "Lane Community College · Mobilization principles",
+ "jNeck": "IFOMPT · Cervical vascular screening framework",
+ "jCPA": "Central cervical mobilization · Patient setup",
+ "jUPA": "Cervical mobilization · Articular pillar contact",
+ "jTPA": "Central thoracic mobilization · Thumb placement",
+ "jLPA": "Lumbar mobilization · Extension reassessment",
+ "jLStudy": "Lumbar mobilization · Clinical trial protocol",
+ "jSH": "A.T. Still University · Glenohumeral mechanics",
+ "jRot": "Johnson et al. · Shoulder rotation in adhesive capsulitis",
+ "jElbow": "Hall & Brody · Elbow and proximal radioulnar techniques",
+ "jCarp": "PHCN · Distal radioulnar and carpal glides",
+ "jHand": "PHCN · Thumb and finger techniques",
+ "jHip": "Orthopaedic Practice · Hip mobilization appendix",
+ "jKnee": "Patellofemoral biomechanics · Patellar tracking",
+ "jPatella": "Patellar mobility in knee rehabilitation",
+ "jTalus": "Ankle mobilization · Clinical protocol",
+ "jST": "Ankle complex · Subtalar mechanics",
+ "jFore": "IJSPT · Midfoot and forefoot assessment",
+ "jFF": "IJSPT · Forefoot stabilization and testing",
+ "jMTP": "Hallux limitus · Manual therapy at the first MTP",
+ "jToe": "PHCN · Toe and tarsal techniques",
+ "jE551": "Emory Rehabilitation Medicine · Shoulder and elbow",
+ "jE552": "Emory Rehabilitation Medicine · Forearm and wrist",
+ "jE553": "Emory Rehabilitation Medicine · Finger and thumb techniques",
+ "jE554": "Emory Rehabilitation Medicine · Hip and patellar techniques",
+ "jE555": "Emory Rehabilitation Medicine · Knee and ankle techniques"
+});
+categories.push('Mobilization');types.push('glide');
+const jmLibrary=[];
+const jmGrades=[
+ ['I','Small amplitude at the start','Short oscillations early in the available movement, before tissue resistance. Often considered for pain or guarding.',.04,.18],
+ ['II','Large amplitude in free range','A broader sweep through the comfortable range, stopping short of resistance. Often considered for symptom relief.',.07,.54],
+ ['III','Large amplitude into resistance','A broad oscillation that enters the resistant part of the available range. Consider only for assessed stiffness when the tissue can tolerate loading.',.22,.92],
+ ['IV','Small amplitude near the limit','Short oscillations within resistance near the assessed limit. Reserved for a suitable, stable joint with low irritability and a mobility restriction.',.81,.96]
+];
+function jmGroup(key,joint,site,pose,position,stabilize,anchor,mobile,refs,watch){
+ return (slug,title,face,hand,force,targets,options={})=>{
+  const t={jm:true,key,joint,site,pose,position,stabilize,anchor,mobile,refs,watch,slug,title,face,hand,force,...options};
+  t.targets=targets.split(' ').map(slug=>{
+   const r=romLibrary.find(r=>r.slug===slug);
+   if(!r||r.key!==key)throw new Error('Missing ROM link '+slug);
+   return r
+  });
+  t.id='jm-'+slug;t.i=jmLibrary.filter(x=>x.key===key).length;
+  t.tab=5;t.name=joint+' · '+title;
+  t.summary=t.targets.map(r=>r.direction).join(' / ');
+  t.d=[title,t.summary];t.desc=force;
+  t.aliases='joint mobilization mobilisation Maitland glides 關節鬆動術 鬆動 '+t.summary+' '+t.anchor+' '+t.mobile+' '+parts[key][1];
+  t.refs+=' jGrades jSafety jConcept';
+  jmLibrary.push(t);items.push(t)
+ }
+}
+{
+ const prone='Lie face down with the head supported in a face cradle. Keep the neck neutral and the shoulders relaxed.';
+ const guard='Use a cervical vascular and neurological screen first. Defer for unusual headache, unexplained neck pain, recent trauma or suspected instability. Avoid end-range rotation and pressure on the front or side of the neck.';
+ const neck=jmGroup('neck','Cervical spine','neck','Prone',prone,
+  'The face support and plinth hold the head and chest steady. Rest the fingers lightly on the upper back without gripping the neck.',
+  'Head support','Spinous process','jNeck jCPA',guard);
+ neck('cervical-central-pa','Central PA glide','down',
+  'Stand at the head of the table. Rest the supported pads of both thumbs on the back of the selected mid-cervical spinous process.',
+  'Direct a small posterior-to-anterior oscillation toward the table. Keep the head still.','cervical-spine-extension cervical-spine-flexion',
+  {note:'Use the patient’s restricted movement as the comparison. A central PA does not predict a fixed amount of flexion or extension gain.'});
+ neck('cervical-unilateral-pa','Unilateral PA glide','down',
+  'From beside the head, support one thumb with the other over the posterior articular pillar on the selected side. Stay on the bony contact.',
+  'Direct the contact from posterior to anterior at the selected pillar. Keep the head neutral and avoid twisting.','cervical-spine-left-rotation cervical-spine-right-rotation cervical-spine-left-lateral-flexion cervical-spine-right-lateral-flexion',
+  {site:'pillar',mobile:'Articular pillar',refs:'jNeck jUPA',note:'Compare rotation and side bending on both sides. The more responsive direction varies with the segment and symptoms.'});
+ const sh=jmGroup('shoulder','Glenohumeral joint','shoulder','Supine',
+  'Lie face up. Support the arm in the scapular plane in comfortable partial abduction and neutral rotation.',
+  'Rest the scapula against the plinth with a small towel as needed. Support the elbow and keep the trunk level.',
+  'Scapula','Humeral head','jE551 jSH',
+  'Check for instability, previous dislocation and repair precautions. Avoid provoking apprehension or compressing the axilla.');
+ sh('shoulder-inferior','Inferior glide','right',
+  'Support the upper arm in one hand. Cup the top of the proximal humerus with the heel of the other hand, just distal to the acromion.',
+  'Glide the humeral head toward the feet along the glenoid plane. Keep the arm supported.','shoulder-abduction shoulder-flexion');
+ sh('shoulder-posterior','Posterior glide','down',
+  'Cradle the arm near the elbow. Place a broad palm contact on the anterior proximal humerus, clear of the coracoid.',
+  'Translate the humeral head posteriorly toward the plinth while the scapula stays supported.','shoulder-internal-rotation shoulder-horizontal-adduction shoulder-flexion shoulder-external-rotation',
+  {refs:'jE551 jSH jRot jFrozen',note:'Internal rotation and cross-body reach are common retests. In a small adhesive capsulitis trial, external rotation also improved with a posterior glide. Reassess the individual response.'});
+ sh('shoulder-anterior','Anterior glide','down',
+  'Support the elbow with one hand. Set the heel of the other on the back of the proximal humerus near the joint line.',
+  'Translate the humeral head anteriorly toward the plinth without levering the arm.','shoulder-extension shoulder-external-rotation shoulder-horizontal-abduction',
+  {pose:'Prone',position:'Lie face down at the edge with the upper arm near the side in neutral rotation. The clinician supports the arm off the edge.',stabilize:'A pad supports the front of the shoulder girdle. Hold the elbow so the arm does not swing or rotate.',note:'Avoid this direction with anterior instability or apprehension. External rotation loss alone does not establish a need for anterior glide.'});
+}
+{
+ const elbow=jmGroup('elbow','Humeroulnar joint','elbowPull','Supine',
+  'Lie face up with the elbow bent about 70°. Rest the forearm on a support.',
+  'Support the distal humerus against the plinth. Maintain the elbow angle without pressing into the cubital tunnel.',
+  'Humerus','Proximal ulna','jElbow jE551',
+  'Avoid traction with ligament laxity, an unhealed fracture or a hard mechanical block.');
+ elbow('elbow-distraction','Joint distraction','right',
+  'Cup the proximal ulna with both hands near the joint. Keep the contact on bone, clear of the medial elbow nerve.',
+  'Separate the ulna gently from the humerus, directing the contact distally away from the joint surface.','elbow-flexion elbow-extension',
+  {note:'This is a separation technique. Compare comfortable bending and straightening after unloading.'});
+ const radial=jmGroup('elbow','Humeroradial joint','radial','Supine',
+  'Lie face up with the upper arm supported, elbow comfortably straight and palm up.',
+  'Secure the distal humerus above the elbow against the table. Keep the forearm relaxed.',
+  'Humerus','Radial head','jElbow jE552',
+  'Confirm the radial head landmark. Avoid sustained pressure over the radial nerve and stop for tingling.');
+ radial('elbow-radial-anterior','Anterior radial glide','up','Cradle the posterior radial head with the finger pads of the mobilizing hand.',
+  'Bring the radial head toward the front of the elbow relative to the humerus.','elbow-flexion');
+ radial('elbow-radial-posterior','Posterior radial glide','down','Place the padded base of the palm on the anterior radial head, away from the elbow crease.',
+  'Guide the radial head toward the back of the elbow relative to the humerus.','elbow-extension');
+ const pr=jmGroup('elbow','Proximal radioulnar joint','pruj','Supine',
+  'Lie face up with the elbow near extension. Support the forearm in comfortable supination.',
+  'Hold the proximal ulna just below the elbow. Prevent the humerus from rotating.',
+  'Proximal ulna','Radial head','jElbow jE552',
+  'Check for radial head injury or instability. Use a short contact near the joint and avoid nerve compression.');
+ pr('forearm-proximal-posterior','Posterior radial glide','down','Cup the radial head with a padded contact anteriorly and the fingers behind it.',
+  'Shift the proximal radius posteriorly on the stabilized ulna.','forearm-pronation');
+ pr('forearm-proximal-anterior','Anterior radial glide','up','Place the finger pads behind the radial head and support its front with the palm.',
+  'Shift the proximal radius anteriorly on the stabilized ulna.','forearm-supination',
+  {position:'Lie face up with the elbow near extension. Support the forearm in comfortable pronation.'});
+ const dr=jmGroup('elbow','Distal radioulnar joint','druj','Seated',
+  'Sit with the elbow bent, forearm supported and wrist straight. Rest the hand on its little-finger edge.',
+  'Enclose the distal ulna with one hand immediately above the ulnar styloid. Hold the elbow steady.',
+  'Distal ulna','Distal radius','jE552 jCarp',
+  'Avoid mobilization if the distal radioulnar joint is unstable or a triangular fibrocartilage injury is suspected.',
+ );
+ dr('forearm-distal-volar','Volar radial glide','down','Contact the back of the distal radius with the thumb pad. Support its palm side with the fingers.',
+  'Move the distal radius toward the palm relative to the fixed ulna.','forearm-pronation');
+ dr('forearm-distal-dorsal','Dorsal radial glide','up','Cradle the distal radius and use the finger pads on its palm side.',
+  'Move the distal radius toward the back of the hand relative to the fixed ulna.','forearm-supination');
+}
+{
+ const wristCare='Screen for carpal fracture or instability and respect any repair restrictions. Avoid pressure over the carpal tunnel.';
+ const wp='Sit with the palm down, forearm resting on a towel and the hand just clear of the support. Start in neutral.';
+ for(const mid of [false,true]){
+  const base=mid?'proximal carpal row':'distal radius and ulna',row=mid?'distal carpal row':'proximal carpal row',code=mid?'midcarpal':'wrist';
+  const wrist=jmGroup('wrist',mid?'Midcarpal joint':'Radiocarpal joint',code,'Seated',wp,
+   'Fix the '+base+' close to the joint line. Keep the forearm on the support.',
+   mid?'Proximal row':'Distal forearm',mid?'Distal row':'Proximal row','jE552 jE553 jCarp',wristCare);
+  wrist(code+'-dorsal','Dorsal glide','up','Cup the '+row+' with the finger pads on the palm side and the thumb resting on the back.',
+   'Translate the '+row+' toward the back of the hand. Avoid levering through the fingers.','wrist-flexion');
+  wrist(code+'-volar','Volar glide','down','Place both thumb pads or a broad thenar contact on the back of the '+row+'. Support the palm side.',
+   'Translate the '+row+' toward the palm, parallel to the joint surface.','wrist-extension');
+  if(!mid){
+   wrist('wrist-ulnar','Ulnar glide','down','Cup the thumb side of the proximal carpal row just distal to the radial styloid.',
+    'Slide the proximal row toward the little finger while keeping the hand flat.','wrist-radial-deviation',{site:'wristSide'});
+   wrist('wrist-radial','Radial glide','up','Support the little-finger side of the proximal carpal row, clear of the ulnar styloid.',
+    'Slide the proximal row toward the thumb without twisting the forearm.','wrist-ulnar-deviation',{site:'wristSide'})
+  }
+ }
+ const thumb=jmGroup('wrist','Thumb CMC joint','cmc','Seated',
+  'Sit with the forearm supported on the little-finger edge and wrist neutral. Let the thumb rest in a comfortable midposition.',
+  'Cradle the trapezium and adjacent distal carpal row between the thumb and index finger. Keep the wrist quiet.',
+  'Trapezium','First metacarpal','jE553 jHand jConcept',
+  'Screen for thumb-base instability or subluxation. Avoid axial compression, hard pinching and loading through the tip.');
+ thumb('thumb-cmc-dorsal','Dorsal glide','up','Cup the palm side of the first metacarpal base with a padded finger contact.',
+  'Glide the base toward the back of the hand on the trapezium.','thumb-cmc-palmar-abduction');
+ thumb('thumb-cmc-volar','Volar glide','down','Set the thumb pad on the dorsal base of the first metacarpal and cradle its sides.',
+  'Glide the first metacarpal base toward the palm on the trapezium.','thumb-cmc-adduction');
+ thumb('thumb-cmc-ulnar','Ulnar glide','down','Contact the radial edge of the first metacarpal base with the fleshy part of the thumb.',
+  'Slide the base toward the little-finger side in the plane of the palm.','thumb-cmc-flexion thumb-cmc-opposition',
+  {note:'Opposition combines several motions. Recheck the fingertip gap only if restricted thumb-base flexion was limiting reach.'});
+ thumb('thumb-cmc-radial','Radial glide','up','Place the padded finger contact on the ulnar edge of the first metacarpal base.',
+  'Glide the base toward the radial side in the plane of the palm.','thumb-cmc-extension');
+ const handGuard='Check collateral ligament, volar plate and tendon integrity. Defer with instability, recent repair or an unhealed fracture. Use a short lever.';
+ for(const [slug,joint,proximal,distal,target] of [
+  ['fingers-mcp','Fingers II–V MCP','metacarpal','proximal phalanx','fingers-ii-v-mcp'],
+  ['fingers-pip','Fingers II–V PIP','proximal phalanx','middle phalanx','fingers-ii-v-pip'],
+  ['fingers-dip','Fingers II–V DIP','middle phalanx','distal phalanx','fingers-ii-v-dip'],
+  ['thumb-mcp','Thumb MCP','first metacarpal','proximal phalanx','thumb-mcp'],
+  ['thumb-ip','Thumb IP','proximal phalanx','distal phalanx','thumb-ip']
+ ]){
+  const first=slug.startsWith('thumb');
+  const finger=jmGroup('wrist',joint,slug,'Seated',
+   'Sit with the forearm, wrist and hand supported. Relax the '+(first?'thumb, keeping the thumb base steady.':'selected finger in a small amount of flexion. Treat one joint at a time.'),
+   'Hold the head of the '+proximal+' between padded fingertips, immediately proximal to the joint.',
+   proximal,distal,'jE553 jHand',handGuard);
+  finger(slug+'-palmar','Palmar glide','down','Place the thumb pad on the back of the '+distal+' close to its base. Cradle the sides with a finger.',
+   'Glide the base of the '+distal+' toward the palm. Do not bend the whole digit.',target+'-flexion');
+  finger(slug+'-dorsal','Dorsal glide','up','Support the sides of the '+distal+' and place a finger pad on its palm side close to the joint.',
+   'Glide the base of the '+distal+' toward the back of the hand. Avoid hyperextension.',target+'-extension');
+  if(slug==='fingers-mcp'){
+   finger('index-mcp-radial','Index finger radial glide','up',
+    'Place a padded contact on the little-finger side of the base of the index proximal phalanx.',
+    'Slide the phalangeal base toward the thumb in the plane of the palm.',target+'-abduction',
+    {note:'The index finger is shown. Abduction moves away from the middle finger. The side used for a ring or little finger is reversed.'});
+   finger('index-mcp-ulnar','Index finger ulnar glide','down',
+    'Place a padded contact on the thumb side of the base of the index proximal phalanx.',
+    'Slide the phalangeal base toward the middle finger without twisting.',target+'-adduction',
+    {note:'This example uses the index finger. Identify the middle-finger axis and the digit before choosing the side of contact.'})
+  }
+ }
+}
+{
+ const caution='Defer with suspected fracture, infection, severe bone fragility or new neurological findings. New saddle numbness or bladder or bowel changes require emergency assessment.';
+ const thorax=jmGroup('back','Thoracic spine','thorax','Prone',
+  'Lie face down with the forehead supported, arms relaxed and rib cage resting evenly.',
+  'The plinth supports the chest. Rest the fingers broadly on the posterior rib cage to monitor trunk movement.',
+  'Chest support','Thoracic segment','jTPA',caution);
+ thorax('thoracic-central-pa','Central PA glide','down','Stand beside the plinth. Rest both supported thumb pads on the selected mid-thoracic spinous process.',
+  'Direct a posterior-to-anterior oscillation toward the table. Do not rotate or thrust the trunk.','thoracolumbar-spine-extension',
+  {note:'Recheck a limited thoracic extension task. The linked trunk measurement includes adjacent spinal regions.'});
+ const lumbar=jmGroup('back','Lumbar spine','lumbar','Prone',
+  'Lie face down with a small pillow under the abdomen if needed. Let the back muscles relax.',
+  'The plinth supports the abdomen and pelvis. Keep the pelvis level and monitor for guarding.',
+  'Pelvic support','Lumbar segment','jLPA jLStudy',caution);
+ lumbar('lumbar-central-pa','Central PA glide','down','Apply a padded heel-of-hand contact over the selected lumbar spinous process. Support that hand with the other.',
+  'Oscillate from posterior to anterior at the selected segment, toward the plinth. Avoid end-range thrusts.','thoracolumbar-spine-extension',
+  {note:'Reassess comfortable extension. The linked angle describes trunk movement and cannot identify a change in one vertebra.'});
+ const hip=jmGroup('hip','Hip joint','hip','Supine',
+  'Lie face up with the hip supported in a little flexion and abduction, slightly turned outward.',
+  'Support the pelvis on the table. Keep the opposite side level and cradle the distal thigh.',
+  'Pelvis','Proximal femur','jE554',
+  'Confirm consent and draping. Respect hip replacement and surgical precautions. Avoid the groin, femoral neurovascular bundle and any pinching sensation.');
+ hip('hip-posterior','Posterior glide','down','Support the thigh from below. Place a broad palm on the front of the proximal thigh, distal to the groin crease.',
+  'Glide the proximal femur posteriorly toward the table with the pelvis still.','hip-internal-rotation hip-flexion');
+ hip('hip-inferior','Inferior glide','right','Cup the proximal thigh with both hands near the hip. Support the flexed leg against the clinician’s forearm.',
+  'Translate the proximal femur caudally toward the foot of the table. Do not pull on the knee.','hip-flexion',
+  {site:'hipBent',position:'Lie face up with the hip and knee supported near 90° if tolerated.',stabilize:'Keep the pelvis supported and prevent posterior pelvic rolling as the thigh is moved.'});
+ hip('hip-anterior','Anterior glide','down','Use a broad reinforced hand contact on the posterior proximal thigh just below the gluteal fold.',
+  'Guide the proximal femur anteriorly toward the table without arching the back.','hip-extension',
+  {position:'Lie face down with the thigh supported near neutral and the knee relaxed.',pose:'Prone',stabilize:'Support the front of the pelvis on the plinth. Monitor the low back and avoid forward pelvic tilt.',refs:'jHip jConcept'});
+ hip('hip-distraction','Long-axis distraction','right','Cradle the lower leg with both hands just above the ankle bones. Support the limb throughout.',
+  'Apply a gentle pull along the long axis of the femur, away from the hip socket.','hip-flexion hip-abduction',
+  {site:'hipPull',mobile:'Femur',stabilize:'Keep the pelvis still on the plinth. Check that neither knee nor ankle is stressed by the long lever.',watch:'Do not use a long lever if the knee or ankle cannot tolerate traction. Check fracture, instability and hip replacement precautions first.'})
+}
+{
+ const knee=jmGroup('knee','Tibiofemoral joint','knee','Supine',
+  'Lie face up with a towel roll supporting a slightly bent knee. Let the heel rest on the plinth.',
+  'Support the distal femur on the towel and keep the thigh from rotating.',
+  'Distal femur','Proximal tibia','jE555',
+  'Screen for ligament injury, recent reconstruction, acute swelling or a locked knee. Keep direct pressure out of the knee crease.');
+ knee('knee-posterior','Posterior tibial glide','down','Place a broad contact across the front of the proximal tibia just below the joint line. Steady the thigh with the other hand.',
+  'Glide the tibia posteriorly relative to the femur, parallel to the tibial plateau.','knee-flexion');
+ knee('knee-anterior','Anterior tibial glide','up','Cup both sides of the upper calf. Contact the back edges of the proximal tibia with the fingers, keeping the central crease free.',
+  'Glide the proximal tibia anteriorly on the femur, parallel to the tibial plateau.','knee-extension',
+  {site:'kneeBent',position:'Lie face up with the knee supported in a comfortable bend near 90° and the foot flat.',stabilize:'Support the thigh and secure the foot against a firm surface to prevent sliding or rotation.'});
+ const pat=jmGroup('knee','Patellofemoral joint','patella','Supine',
+  'Lie face up with the leg supported in comfortable extension and the quadriceps relaxed.',
+  'Rest the thigh on the table. Use the other hand to steady the distal femur clear of the patella.',
+  'Femur','Patella','jE554 jKnee jPatella',
+  'Avoid pressing the patella into the femur. Defer with patellar instability, an acute dislocation or restricted postoperative mobility.');
+ pat('patella-inferior','Inferior patellar glide','right','Place the thumb pads or web space against the upper edge of the kneecap.',
+  'Slide the patella toward the shin along the surface of the femur.','knee-flexion');
+ pat('patella-superior','Superior patellar glide','left','Set the thumb pads against the lower bony edge of the patella. Keep pressure off the patellar tendon.',
+  'Slide the patella toward the hip, staying parallel to the front of the thigh.','knee-extension')
+}
+{
+ const talus=jmGroup('ankle','Talocrural joint','talus','Supine',
+  'Lie face up with the lower calf supported and the foot beyond the edge. Start with slight plantar flexion.',
+  'Hold the distal tibia and fibula above the ankle bones. Prevent lower-leg rotation.',
+  'Ankle mortise','Talus','jE555 jTalus',
+  'Check for fracture, syndesmotic injury or instability. Respect ligament healing and avoid painful anterior pinching.');
+ talus('ankle-posterior','Posterior talar glide','down','Cradle the heel and set the web space of the mobilizing hand over the front of the talus just below the ankle joint.',
+  'Translate the talus posteriorly within the stationary ankle mortise.','ankle-dorsiflexion');
+ talus('ankle-anterior','Anterior talar glide','up','Cup the hindfoot below the malleoli, supporting the talus from behind. Keep focal pressure off the Achilles tendon.',
+  'Guide the talus anteriorly relative to the fixed tibia. Avoid traction through the toes.','ankle-plantar-flexion');
+ const rear=jmGroup('ankle','Subtalar joint','subtalar','Side-lying',
+  'Lie on the side with the ankle near neutral and the heel clear of the plinth. Expose the inner side of the target heel.',
+  'Stabilize the talus just below the ankle bones and support the lower leg. Keep the forefoot relaxed.',
+  'Talus','Calcaneus','jST jTalus jConcept',
+  'Check lateral and medial ligament stability first. Avoid painful rolling at the ankle or levering through the forefoot.');
+ const facet='These directions follow the posterior subtalar facet model. Check the actual response. The linked standing measurement uses a different loading position.';
+ rear('hindfoot-lateral','Lateral calcaneal glide','down','Place the base of the mobilizing palm on the inner side of the calcaneus just below the talus.',
+  'Translate the heel bone laterally toward the outer ankle while the talus stays fixed.','hindfoot-inversion',{note:facet});
+ rear('hindfoot-medial','Medial calcaneal glide','up','Place the base of the mobilizing palm on the outer side of the calcaneus just below the talus.',
+  'Translate the heel bone medially toward the inner ankle while the talus stays fixed.','hindfoot-eversion',
+  {position:'Lie on the side with the target leg uppermost. Support the ankle near neutral with the outer heel accessible.',note:facet});
+ const mid=jmGroup('ankle','Midtarsal complex','midfoot','Supine',
+  'Lie face up with the ankle neutral and the foot clear of the edge. Keep the toes relaxed.',
+  'Cup the talus and calcaneus together with a C-shaped grip. Keep the ankle from rolling.',
+  'Hindfoot','Forefoot','jFore jFF jToe',
+  'Defer for suspected midfoot fracture, Lisfranc injury or instability. Avoid twisting through the toes.');
+ mid('forefoot-inversion','Inversion mobilization','cw','Use a broad grip over the metatarsal shafts, proximal to the toe joints. Support the medial border from below.',
+  'Guide the forefoot into inversion relative to the held rearfoot, turning the sole inward.','forefoot-inversion',
+  {note:'This physiological oscillation assesses a regional movement. A positive change does not isolate a single tarsal joint.'});
+ mid('forefoot-eversion','Eversion mobilization','ccw','Cradle the metatarsal shafts proximal to the toe joints. Support the lateral border from below.',
+  'Guide the forefoot into eversion relative to the held rearfoot, turning the sole outward.','forefoot-eversion',
+  {note:'This physiological oscillation assesses a regional movement. A positive change does not isolate a single tarsal joint.'});
+ for(const [slug,name,prox,dist] of [
+  ['great-toe-mtp','Great toe MTP','first metatarsal','proximal phalanx'],
+  ['great-toe-ip','Great toe IP','proximal phalanx','distal phalanx'],
+  ['toes-ii-v-mtp','Toes II–V MTP','metatarsal','proximal phalanx'],
+  ['toes-ii-v-pip','Toes II–V PIP','proximal phalanx','middle phalanx'],
+  ['toes-ii-v-dip','Toes II–V DIP','middle phalanx','distal phalanx']
+ ]){
+  const toe=jmGroup('ankle',name,slug,'Supine',
+   'Lie face up with the knee comfortably bent. Rest the foot on a wedge with the selected toe free.',
+   'Steady the head of the '+prox+' close to the joint with a padded pinch. Support the rest of the foot.',
+   prox,dist,slug==='great-toe-mtp'?'jMTP jToe':'jToe jConcept',
+   'Screen for acute inflammation, fracture, plantar plate injury and recent surgery. Avoid pressure on the nail or a painful bony block.');
+  toe(slug+'-plantar','Plantar glide','down','Use padded fingertips at the base of the '+dist+'. Place the moving contact on its upper surface.',
+   'Slide the '+dist+' toward the sole while keeping the '+prox+' still.',slug+'-flexion');
+  toe(slug+'-dorsal','Dorsal glide','up','Cradle the base of the '+dist+' from the sole side with the finger pad.',
+   'Slide the '+dist+' toward the top of the foot without lifting the entire toe.',slug+'-extension')
+ }
+}
+jmLibrary.sort((a,b)=>Object.keys(parts).indexOf(a.key)-Object.keys(parts).indexOf(b.key));
+
 const ink='#412f25', white='#fffefa', peach='#ffac9a', gold='#ffda6a';
 const icons={
  search:'<circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5 5"/>',
@@ -2931,6 +3338,7 @@ function muscleRow(item){
  return '<article class="mRow color'+i%3+'"><span class="muscleIcon plateThumb">'+plateArt(item,'mini')+'</span><div><h3><button class="cardOpen" data-item="'+id+'">'+name+'</button></h3><p>'+plate.o[2].replaceAll('|',' ')+' → '+plate.t[2].replaceAll('|',' ')+'</p></div><button class="save" data-save="'+id+'">'+icon('heart')+'</button></article>'
 }
 function panelMarkup(){
+ if(active===5)return jmPanel(current);
  if(active===4)return romPanel(current);
  const selected=items.filter(x=>x.key===current&&x.tab===active);
  if(active===2)return anatomySwitch()+(muscleMode?'<button class="allMMT" data-do="mmt">'+icon('exam')+'Browse all MMT demos'+icon('right')+'</button><div class="muscleIndex">'+selected.filter(x=>x.muscle).map(muscleRow).join('')+'</div>':selected.filter(x=>!x.muscle).map(card).join(''));
@@ -2985,14 +3393,17 @@ function mountLab(){
  const view=$('.labViewer');
  if(!view)return;
  const manual=view.classList.contains('mmPlayer'),rom=view.classList.contains('roPlayer')?findItem(view.dataset.code):null;
- const once=!!(manual||rom);
+ const jm=view.classList.contains('jmPlayer')?findItem(view.dataset.code):null;
+ const once=!!(manual||rom||jm);
+ let grade=jm?screenState.grade||0:0;
  const en=view.classList.contains('workLab')||once,art=view.querySelector('.labArt'),code=view.dataset.code;
  const toggle=view.querySelector('[data-lab=toggle]'),replay=view.querySelector('[data-lab=replay]'),speed=view.querySelector('[data-lab=speed]'),range=view.querySelector('input');
  let u=once?(reduced.matches?1:0):(reduced.matches||!en) ? .53 : 0,rate=1,playing=false,raf=0,last=0;
  function paint(){
   const pos=Math.max(0,Math.min(1,Math.min((u-.08)/.32,(.95-u)/.32)));
   const progress=(1-Math.cos(Math.PI*pos))/2;
-  if(rom)paintROM(view,art,rom,u);
+  if(jm)paintJM(view,art,jm,u,grade);
+  else if(rom)paintROM(view,art,rom,u);
   else if(manual)paintMMT(view,art,code,u);
   else art.innerHTML=labFrame(code,progress);
   range.value=Math.round(u*1000);
@@ -3030,8 +3441,15 @@ function mountLab(){
   });
   overlay.onclick=()=>{view.dataset.pointer='';overlay.setAttribute('aria-pressed',overlay.getAttribute('aria-pressed')!=='true');paint()}
  }
+ if(jm)view.querySelectorAll('[data-zoom-jm]').forEach((btn,i)=>btn.onclick=()=>{
+  const which=btn.getAttribute('aria-pressed')==='true'?-1:i;
+  view.dataset.zoom=which;view.querySelectorAll('[data-zoom-jm]').forEach((b,j)=>b.setAttribute('aria-pressed',which===j))
+ });
+ if(jm)view.querySelectorAll('[data-grade]').forEach((btn,i)=>btn.onclick=()=>{
+  pause();grade=screenState.grade=i;u=reduced.matches?1:.34;paint();if(!reduced.matches)play()
+ });
  if(once)view.querySelectorAll('[data-phase]').forEach((btn,i)=>btn.onclick=()=>{
-  pause();if(rom){view.dataset.pointer='';view.querySelector('[data-overlay]').setAttribute('aria-pressed','true')}u=(rom?[0,.20,.36,1]:[0,.29,.56,1])[i];paint()
+  pause();if(rom){view.dataset.pointer='';view.querySelector('[data-overlay]').setAttribute('aria-pressed','true')}u=(jm?[0,.22,.33,1]:rom?[0,.20,.36,1]:[0,.29,.56,1])[i];paint()
  });
  labState={pause};paint();sync();if(!reduced.matches&&en)play()
 }
@@ -4002,7 +4420,7 @@ function romDetail(t){
   (t.note?info('Reading the result',t.note):'')+
   '<h3>Clinical notes</h3><p>Record the side, starting and final readings, position, symptoms and whether motion was active or passive. Use the same setup for repeat measurements. Normal ranges vary with the method, age and individual anatomy.</p>'+
   '<p>Check precautions after injury or surgery. Stop for pain, dizziness or new symptoms. Do not force the range or use the animation to diagnose a restriction.</p>'+
-  '<h3>Measurement references</h3>'+sourceList(t.refs+' rgE154 rgCDC',true)+
+  jmForMotion(t)+'<h3>Measurement references</h3>'+sourceList(t.refs+' rgE154 rgCDC',true)+
   '<div class="muscleNav"><button data-ro-next="'+group[(i+n-1)%n].id+'">'+icon('left')+'Previous</button><span>'+(i+1)+' / '+n+'</span><button data-ro-next="'+group[(i+1)%n].id+'">Next'+icon('right')+'</button></div></section>'
 }
 function paintROM(view,art,t,u){
@@ -4028,6 +4446,269 @@ document.addEventListener('click',e=>{
  if(b)show({page:'detail',id:b.dataset.roNext})
 });
 
+// The overview shows positioning. The detail uses a joint-local reference
+// frame and enlarged travel so small accessory motions remain legible.
+const jmGreen='#b4e6d5',jmCoral='#ffb59a',jmRed='#b13c25',jmTeal='#146953';
+const jmSpine=t=>['neck','pillar','thorax','lumbar'].includes(t.site);
+function jmMotion(u,g){
+ const [,,,lo,hi]=jmGrades[g],p=Math.max(0,(u-.4)/.6);
+ const level=lo*romEase(u,.33,.4)+(hi-lo)*(.5-.5*Math.cos(p*Math.PI*9));
+ return {level,fix:romEase(u,.1,.22),touch:romEase(u,.23,.33),move:romEase(u,.34,.42)}
+}
+function jmOverview(t,m){
+ const k=t.site,prone=t.pose==='Prone',side=t.pose==='Side-lying',sit=t.pose==='Seated',toe=k.includes('toe');
+ const spine=jmSpine(t),hip=k.startsWith('hip'),bend=k==='kneeBent',ankle=t.key==='ankle';
+ const r=m.level,dy=(t.face==='up'?-1:t.face==='down'?1:0)*r*3,dx=(t.face==='left'?-1:t.face==='right'?1:0)*r*3;
+ const pt=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="#fff2ce"/>';
+ let a,b,table,patient;
+ if(sit){
+  const tip=k.includes('dip')?224:k.includes('ip')?214:k.includes('mcp')?203:k==='cmc'?192:k==='midcarpal'?186:k==='druj'?168:177;
+  a=[tip-22,102];b=[tip,103];
+  table=backChair(22)+path('M128 119h11v60h-11z M207 119h11v60h-11z',wood)+pt(104,113,t.key==='wrist'?Math.max(70,tip-110):72,12);
+  patient=stick([[53,127],[94,127],[94,167],[105,167]],17,cream)+
+   path('M44 66Q27 84 37 132Q50 142 72 133L78 83Q71 61 44 66Z',white)+
+   stick([[53,128],[84,130],[83,171],[95,171]],17)+bib(57,77)+dogHead(57,51,.36,4,.45)+
+   stick([[67,87],[109,105],[173,105]],14)+stick([[171,105],[198,105],[227,108]],12)+
+   path('M181 102q11-16 19-7l-3 6',white);
+ }else{
+  const ky=bend?81:toe?94:k==='knee'?109:hip&&!prone?115:126;
+  const kyX=bend?195:208;
+  let knee=[kyX,ky],heel=[bend?234:toe?244:259,toe?124:hip&&!prone?117:129],foot=[heel[0]+(prone?21:toe?25:k==='talus'?9:1),heel[1]+(prone?0:toe?-19:-27)];
+  if(bend)foot=[255,129];
+  if(k==='hipBent'){knee=[161,72];heel=[220,72];foot=[221,47]}
+  const points={neck:79,pillar:80,thorax:111,lumbar:141,shoulder:92,radial:137,pruj:142,elbowPull:138,hip:170,hipPull:247,hipBent:165,patella:209,knee:220,kneeBent:206,talus:260,subtalar:259,midfoot:261};
+  b=[points[k]||265,spine?99:k==='elbowPull'?104:k==='hipBent'?93:k==='hipPull'?112:k==='hip'?106:bend?91:k==='knee'?107:k==='patella'?115:toe?106:k==='midfoot'?106:ankle?120:114];
+  a=spine?[b[0]-7,b[1]]:k==='shoulder'?[136,118]:k==='hipPull'?[233,112]:[b[0]-(toe?11:ankle?18:25),bend?95:k==='hipBent'?110:k==='knee'?108:toe?113:112];
+  if(k==='elbowPull')a=[130,109];
+  const end=ankle&&!toe?245:287;
+  table=path('M29 153h12v25H29zM'+(end-30)+' 153h12v25h-12z',wood)+pt(10,140,end-10,15)+pt(14,129,57,11);
+  if(toe)table+=path('M215 140L257 120V140Z',gold);
+  if(k==='knee'||(hip&&!prone))table+=pt(188,ky+9,36,131-ky);
+  patient=stick([[153,123],[209,128],[251,130],[253,107]],14,cream)+
+   stick([[157,118],knee,heel,foot],17)+
+   path('M53 109Q64 97 86 100Q127 93 162 103C178 108 176 132 157 137H87Q65 133 53 121Z',white)+
+   path('M83 103l7 28 11-8-7-22z',gold);
+  if(k==='elbowPull')patient+=path('M131 140L154 78L164 140Z','#f8daa1');
+  const elbow=t.key==='elbow',arm=elbow||k==='shoulder';
+  patient+=stick([[95,arm?117:123],[arm?134:121,arm?119:130],k==='elbowPull'?[151,75]:arm?[179,119]:[149,130]],12,white)+
+   dogHead(43,104,.255,side?0:prone?75:-75,side?0:.4);
+ }
+ const cx=Math.max(69,Math.min(241,(a[0]+b[0])/2+(spine?6:0))),cy=40+2*r;
+ const trainer=path('M'+(cx-26)+' 133v-57q0-23 27-23t27 23v57Z',jmGreen)+
+  path('M'+(cx-6)+' 69h12m-6-6v12','none',jmTeal,4)+dogHead(cx,cy,.34,4*r,0);
+ function arm(p,sign,touch,col,deltaX=0,deltaY=0){
+  const x=p[0]+deltaX,y=p[1]+deltaY-19*(1-touch),e=[cx+sign*35,cy+43];
+  return stick([[cx+sign*21,cy+32],e,[x,y]],12)+
+   oval(x,y,8,7,col,ink)+path('M'+(x-3)+' '+(y+4)+'v2m5-2v2','none',ink,1.6)
+ }
+ const swap=k==='shoulder'?1:-1;
+ return svg('0 0 300 188',shadow(150,178,135)+trainer+table+patient+
+   arm(a,swap,m.fix,spine||k==='hipPull'||k==='hipBent'||k==='elbowPull'?jmCoral:jmGreen,spine||k==='hipPull'||k==='elbowPull'||k==='hipBent'?dx:0,spine?dy:0)+
+   arm(b,-swap,m.touch,jmCoral,dx,dy)+
+   '<g opacity="'+(.38+.62*m.touch)+'">'+oval(b[0]+dx,b[1]+dy,13,13,'none',jmRed)+'</g>',2.8)
+}
+// Pads approach the designated surface. The leading edge is the point of contact.
+function jmPad(x,y,angle,amount,green=false,small=false){
+ const c=green?jmGreen:jmCoral,h=green?jmTeal:jmRed;
+ return wrapAt([x,y],angle,group('translate(0 '+(-12*(1-amount))+') scale('+(small?.77:1)+' '+(small?.69:.86)+')',
+  path('M-14-38Q-18-24-17-14C-17 4 16 5 17-13Q18-23 14-38Z',white)+
+  path('M-14-38H14L16-26Q0-21-16-26Z',c)+
+  path('M-6-1v-7M6-1v-7','none',ink,2.2)+path('M-10 1Q0 4 10 1','none',h,3.4)))
+}
+function jmVector(t){
+ const k=t.site,s=t.face;
+ if(jmSpine(t))return 'Anterior';
+ if(k==='patella')return s==='right'?'Toward shin':'Toward hip';
+ if(k==='midfoot')return s==='cw'?'Medial edge rises':'Lateral edge rises';
+ if(s==='right')return k==='elbowPull'||k==='hipPull'?'Distraction':'Inferior';
+ if(k==='subtalar')return s==='up'?'Medial':'Lateral';
+ if(/-(radial|ulnar)$/.test(t.slug))return s==='up'?'Radial':'Ulnar';
+ if(t.key==='wrist'||k==='druj')return s==='up'?'Dorsal':t.slug.endsWith('volar')?'Volar':'Palmar';
+ if(k.includes('-'))return s==='up'?'Dorsal':'Plantar';
+ return (s==='up')!==(t.pose==='Prone')?'Anterior':'Posterior'
+}
+function jmContact(t,m){
+ const k=t.site,d=t.face,spine=jmSpine(t),pat=k==='patella',roll=k==='midfoot',side=k==='subtalar';
+ const digit=k.includes('-'),distal=t.mobile==='distal phalanx';
+ const tr=d==='left'||d==='right',s=d==='left'||d==='up'||d==='ccw'?-1:1;
+ const r=m.level,dx=tr?r*s*15:0,dy=!tr&&!roll?r*s*16:0;
+ const fixed=D=>path(D,jmGreen),free=D=>path(D,jmCoral);
+ const pad=(x,y,angle=0,mini=false)=>jmPad(x,y,angle,m.touch,false,mini);
+ const hold=(x,y,angle=0,mini=false)=>jmPad(x,y,angle,m.fix,true,mini);
+ let base='',active='',fixedPad='',hand='',arrow='',ax=249,ay=94,tx=162,th=19,fx=98,fh=18;
+ const large=k==='hip'||k==='shoulder'||k==='hipPull'||k==='hipBent';
+ if(spine){
+  base=path('M34 113Q32 76 73 75H220Q264 76 266 111L247 137H52Z',white)+
+   fixed('M45 135H254Q272 135 261 150H38Q28 135 45 135Z');
+  const vert=(x,c)=>wrapAt([x,0],0,path('M-20 115v-14q0-7 11-9l-6-17q0-7 8-4l13 15q17 2 14 17v12q-17 7-40 0Z',c));
+  base+=vert(89,cream)+vert(211,cream);
+  active=vert(150,jmCoral);
+  hand=k==='lumbar'?pad(140,72)+pad(140,45,0,true):k==='pillar'?pad(163,89,12,true)+pad(167,65,10,true):pad(134,74,-21,true)+pad(154,81,23,true);
+  if(k==='pillar')active+=oval(163,93,8,7,jmCoral,ink);
+  ax=248;ay=91;
+ }else if(pat){
+  base=fixed('M34 96L129 96Q183 87 191 112C201 147 160 155 123 133L34 132Q18 112 34 96Z')+
+   path('M202 99L264 104L264 131L209 135Q187 119 202 99Z',cream);
+  active=free('M128 83C113 61 154 53 174 69L165 84Q149 94 128 83Z');
+  fixedPad=hold(90,133,180,true);
+  hand=pad(s>0?126:174,74,s>0?-90:90);
+  ax=150;ay=33;
+ }else if(roll){
+  base=oval(150,107,45,32,jmGreen,ink)+hold(150,139,180,true);
+  active=free('M80 78Q80 52 113 53L197 62Q232 64 215 90Q198 108 149 101Q76 101 80 78Z');
+  for(let i=0;i<5;i++)active+=oval(99+26*i,77+1.5*i,11-i,12-i,cream,ink);
+  hand=pad(s>0?104:196,98,180,true);
+  arrow=wrapAt([150,78],0,group('scale('+s+' 1)',path('M-60-42Q0-73 60-40l-16 2m16-2-7-14','none',jmRed,5)));
+ }else if(k==='pruj'||k==='druj'||side){
+  // Local cross-section. Radius and ulna are adjacent, not end to end.
+  base=fixed(side?'M61 72Q86 54 120 62Q146 72 132 109Q90 146 58 117Q40 98 61 72Z':'M70 74Q82 55 117 67L131 78Q143 94 129 112L103 124Q62 133 57 99Z');
+  active=free(side?'M153 63Q192 43 208 80L218 119Q205 144 161 127Q140 116 153 63Z':'M151 72Q186 50 208 78Q227 120 185 123Q141 122 151 72Z');
+  th=side?37:28;tx=180;fx=95;fh=29;
+ }else if(large){
+  base=fixed(k==='shoulder'?'M31 69L96 61Q122 41 133 62Q105 95 134 125Q116 147 94 124L42 143Z':'M31 49Q95 29 133 60C88 76 103 120 134 127Q99 156 57 136L72 111Z');
+  active=free('M165 64Q189 69 191 83L255 81Q276 93 255 110L190 108C169 143 126 126 125 94Q124 61 165 64Z');
+  if(k==='hipPull'){
+   active=free('M161 68Q180 71 186 87L199 83Q210 78 212 94Q212 110 201 106L187 102C164 139 124 119 125 94Q125 68 161 68Z')+
+    path('M218 82L255 86V71Q266 57 271 73V105L218 108Z',cream)
+  }
+  tx=169;th=29;fh=35;fx=89;ax=228;
+ }else if(['wrist','wristSide','midcarpal','cmc','talus'].includes(k)){
+  base=fixed('M28 79L107 74Q126 50 137 69Q129 92 137 117Q128 132 107 113L28 107Q17 94 28 79Z');
+  if(k==='midcarpal'||k==='cmc')base=path('M28 75L85 70V118L28 112Z',cream)+fixed('M97 70Q112 59 136 73L133 114Q103 127 91 110Z');
+  if(k==='cmc')active=free('M145 74Q165 66 184 82L231 79Q262 95 231 111L184 107Q158 120 145 111Q151 93 145 74Z');
+  else if(k==='talus')active=free('M147 68Q186 61 181 78L212 69Q235 92 207 101L174 117Q145 130 147 99Z')+path('M157 128L216 108Q245 119 219 140L169 150Z',cream);
+  else active=free('M145 75Q163 54 180 73L181 106Q175 130 148 113Z')+path('M189 71Q214 60 218 81L215 114Q198 125 189 111Z',cream)+path('M224 75L260 72V113L225 111Z',cream);
+  th=k==='cmc'?20:25;fh=20;tx=163;ax=242;
+ }else if(k==='knee'||k==='kneeBent'||k==='elbowPull'||k==='radial'){
+  base=fixed('M32 81L89 77Q139 39 134 92Q141 148 89 111L32 108Q20 93 32 81Z');
+  active=free('M145 70Q160 59 177 80L256 82Q272 94 256 107L177 109Q160 129 145 118Q154 94 145 70Z');
+  if(k==='radial')active=free('M146 77Q172 61 174 82L255 85V105L173 107Q164 126 146 111Z');
+  if(k==='elbowPull')active=free('M111 130Q154 130 145 76L167 83L243 79L252 105L181 111Q143 159 111 142Z');
+  tx=166;th=21;fx=93;fh=21;ax=231;
+ }else{
+  base=fixed('M39 82Q58 80 83 84L109 78C150 58 150 133 109 111L84 105L39 108Q22 94 39 82Z');
+  active=free(distal?'M148 75Q165 69 181 83L213 77Q245 94 213 110L181 106Q154 120 148 111Q156 93 148 75Z':'M148 75Q162 69 181 84L212 83Q249 67 247 95Q244 120 212 106L181 105Q158 121 148 112Q157 93 148 75Z');
+  if(distal)active+=path('M199 86Q216 80 221 94L201 97Z',cream);
+  tx=163;th=19;fx=110;fh=17;ax=258
+ }
+ if(!spine&&!roll&&!pat){
+  if(large){
+   fixedPad=fixed('M48 147H106Q118 147 114 159H40Q37 147 48 147Z');
+   if(k==='shoulder'||(k==='hip'&&t.pose==='Supine'))hand=jmPad(228,110,180,m.fix,false,true)
+  }else if(k!=='elbowPull')fixedPad=hold(fx,94-fh,0,digit)+hold(fx,94+fh,180,digit);
+  if(tr){
+   if(k==='shoulder')hand+=pad(132,76,-49,true);
+   else if(k==='hipPull')hand=pad(242,85,0,true)+pad(242,106,180,true);
+   else if(k==='elbowPull')hand=pad(171,83)+pad(172,117,180);
+   else hand=pad(tx,94-th)+pad(tx,94+th,180);
+   ax=k==='hipPull'?159:228;ay=43;
+  }else{
+   hand+=pad(tx,94-s*th,s>0?0:180,digit);
+   if(k==='hip'&&t.pose==='Prone')hand+=pad(tx,45,0,true);
+   if(k==='talus'&&s<0)hand=pad(189,144,180,true);
+   if(digit||t.pose==='Seated'||k==='pruj')hand+=pad(tx,94+s*th,s>0?180:0,true)
+  }
+ }
+ if(!roll)arrow=wrapAt([ax,ay],tr?(s>0?0:180):90*s,path('M-23 0H23M10-12L23 0L10 12','none',jmRed,6));
+ const motion='translate('+dx+' '+dy+')'+(roll?' rotate('+(s*r*13)+' 150 78)':'');
+ return svg('0 0 300 188',base+fixedPad+'<g opacity="'+(.4+.6*m.fix)+'" stroke-dasharray="5 5">'+
+  active.replaceAll(jmCoral,'none').replaceAll(cream,'none')+'</g>'+group(motion,active+hand)+
+  '<g opacity="'+(.38+.62*m.move)+'">'+arrow+'</g>',2.6)
+}
+
+icons.jmZoom='<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6m-3-3v6"/>';
+icons.glide='<path d="M3 7h16l-4-4m4 4-4 4M21 17H5l4-4m-4 4 4 4"/><circle cx="4" cy="7" r="2" fill="#ffcb82"/><circle cx="20" cy="17" r="2" fill="#abe3d2"/>';
+function jmSelected(q='',part=''){
+ const words=q.toLowerCase().replace(/(?:joint )?mobili[sz]ation|maitland|關節鬆動術?|鬆動術?|\bjm\b/g,' ').split(/[\s·-]+/).filter(Boolean);
+ return jmLibrary.filter(t=>{
+  if(part&&t.key!==part)return false;
+  const label=normalize([t.key,t.name,t.aliases,t.slug,t.pose,parts[t.key][0],t.targets.map(x=>x.name).join(' ')].join(' '));
+  return words.every(word=>label.includes(normalize(word)))
+ })
+}
+function jmTable(list,compact=false){
+ return [...new Set(list.map(t=>t.joint))].map(joint=>{
+  const matches=list.filter(t=>t.joint===joint);
+  return '<section class="roCluster jmCluster"><h3>'+joint+'</h3><div class="roList">'+matches.map(t=>
+   '<div class="roRow"><button class="roSelect" data-item="'+t.id+'">'+
+   '<span class="roPreview">'+jmOverview(t,jmMotion(1,1))+'</span><span class="roDesc"><b>'+t.title+'</b>'+
+   '<small>Recheck · '+t.summary+'</small></span>'+icon('right')+'</button>'+
+   (compact?'':'<button class="roFav" data-save="'+t.id+'">'+icon('heart')+'</button>')+'</div>'
+  ).join('')+'</div></section>'
+ }).join('')
+}
+function jmPanel(key){
+ return '<div class="roTop"><strong>Joint Mobilization</strong><button data-do="mobilization">'+icon('book')+'All techniques</button></div>'+
+  jmTable(jmLibrary.filter(t=>t.key===key))
+}
+function jmIndex(){
+ return '<div class="searchField">'+icon('search')+'<input type="search" id="jmQuery" aria-label="Find a joint, glide or ROM direction" placeholder="Joint, glide or ROM direction" autocomplete="off"></div>'+
+  '<div class="tags roFilters" role="group" aria-label="Filter by body region">'+['',...Object.keys(parts)].map(k=>'<button data-jm-part="'+k+'">'+(k?parts[k][1]:'All')+'</button>').join('')+'</div>'+
+  '<p class="small jmCount" role="status"></p><div id="jmResults"></div>'
+}
+function filterJM(q='',part=''){
+ const query=$('#jmQuery');
+ if(query.value!==q)query.value=q;
+ query.oninput=()=>filterJM(query.value,screenState.jmPart);
+ screenState.query=q;screenState.jmPart=part;
+ all('[data-jm-part]').forEach(b=>{
+  b.setAttribute('aria-pressed',part===b.dataset.jmPart);
+  b.onclick=()=>filterJM(query.value,b.dataset.jmPart)
+ });
+ const list=jmSelected(q,part);
+ $('.jmCount').textContent=list.length+' of '+jmLibrary.length+' techniques · For trained clinicians only';
+ $('#jmResults').innerHTML=jmTable(list,true)||'<p>No matching techniques. Try a joint or a different region.</p>'
+}
+function jmLinks(list){
+ return '<div class="jmLinks">'+list.map(x=>'<button data-item="'+x.id+'">'+icon(x.jm?'glide':'angle')+x.name+icon('right')+'</button>').join('')+'</div>'
+}
+function jmForMotion(t){
+ const list=jmLibrary.filter(x=>x.targets.includes(t));
+ return list.length?'<h3>Related joint mobilization</h3><p class="small">For trained clinicians only. A limited range alone does not indicate a need for mobilization.</p>'+jmLinks(list):''
+}
+function jmDetail(t){
+ const group=jmLibrary.filter(x=>x.key===t.key),n=group.length,i=group.indexOf(t);
+ const instructions=[['Patient position',t.position],['Therapist hand placement',t.hand],['Stabilization',t.stabilize],['Force direction',t.force]];
+ const phases='<div class="mmPhases" role="group" aria-label="Jump to a technique step">'+['Position','Stabilize','Contact','Oscillate'].map((v,i)=>'<button data-phase="'+i+'">'+v+'</button>').join('')+'</div>';
+ const meter='<div class="jmScale" aria-hidden="true"><div><span></span><i></i></div><small>Start</small><small>Resistance</small><small>Limit</small></div>';
+ const grades='<div class="jmGrades" role="group" aria-label="Maitland grades"><strong>Maitland grade</strong>'+jmGrades.map(([g,title],j)=>'<button data-grade="'+j+'" aria-label="Grade '+g+' · '+title+'">'+g+'</button>').join('')+'</div>';
+ const title=t.site==='midfoot'?'End view':t.site==='pruj'||t.site==='druj'?'Cross section':'Contact detail';
+ const art='<div class="jmViews" role="group" aria-label="Enlarge one view or tap it again for both">'+[t.pose+' setup',title].map((v,i)=>'<button data-zoom-jm="'+i+'" aria-pressed="false" aria-label="Enlarge '+v+'">'+icon('jmZoom')+v+'</button>').join('')+'</div><div class="labArt" aria-hidden="true"></div>'+
+  '<div class="jmLegend"><span>Fixed · '+t.anchor+'</span><span>Moving · '+t.mobile+'</span><b>Direction · '+jmVector(t)+'</b></div>';
+ const demo=labViewer(t.id,true).replace('workLab','jmPlayer').replace('<div class="labArt"></div>',phases+art+grades+meter+'<div class="jmRead" aria-live="polite"></div>');
+ const spine=jmSpine(t);
+ const warning='For trained clinicians only. Screen first and obtain consent. No self-treatment or thrusts.';
+ return '<section class="roPage jmPage">'+labTools(t,parts[t.key][1]+' · Joint Mobilization')+
+  '<div class="labWarning">'+icon('medical')+'<span>'+warning+(spine?' '+t.watch:'')+'</span></div>'+
+  demo+'<p class="small">The arrow shows the force direction in a local joint view. Motion is enlarged. The timing and resistance marker are illustrative. Select a grade to compare oscillations, never to set a dose.</p>'+
+  '<h3>Technique</h3><dl class="roFacts jmFacts">'+instructions.map(([term,val])=>'<div><dt>'+term+'</dt><dd>'+val+'</dd></div>').join('')+'</dl>'+
+  '<h3>ROM to reassess</h3><p>These movements may improve. Compare the same position and symptoms before and after mobilization. A change is not guaranteed.</p>'+jmLinks(t.targets)+
+  (t.note?info('Clinical reasoning',t.note):'')+
+  '<h3>Maitland grades I–IV</h3><p>The shaded band shows the oscillation range. The dashed line marks the first tissue resistance. Select the grade according to the examination, healing and symptom response. Grades do not indicate force or a treatment sequence.</p>'+
+  '<dl class="jmGuide">'+jmGrades.map(([g,title,detail])=>'<div><dt>Grade '+g+' · '+title+'</dt><dd>'+detail+'</dd></div>').join('')+'</dl>'+
+  '<h3>Safety screening</h3><p>'+(spine?'':t.watch+' ')+'Defer mobilization for suspected fracture, instability, infection, significant bone fragility, malignancy at the site or unexplained neurological signs. Check postoperative restrictions. Stop and reassess for increased pain, protective spasm, numbness, weakness, dizziness or new symptoms.</p>'+
+  '<h3>Clinical references</h3>'+sourceList(t.refs,true)+
+  '<div class="muscleNav"><button data-jm-next="'+group[(i+n-1)%n].id+'">'+icon('left')+'Previous</button><span>'+(i+1)+' / '+n+'</span><button data-jm-next="'+group[(i+1)%n].id+'">Next'+icon('right')+'</button></div></section>'
+}
+function paintJM(view,art,t,u,g){
+ const m=jmMotion(u,g),phase=u<.1?0:u<.23?1:u<.34?2:3;
+ const [grade,title,,start,end]=jmGrades[g];
+ art.innerHTML=jmOverview(t,m)+jmContact(t,m);
+ view.querySelector('.jmScale i').style.left=m.level*100+'%';
+ const stage=phase+'-'+g;
+ if(view.dataset.stage===stage)return;
+ view.dataset.stage=stage;
+ const area=view.querySelector('.jmScale span');
+ area.style.left=start*100+'%';area.style.width=(end-start)*100+'%';
+ view.querySelectorAll('[data-grade]').forEach((b,i)=>b.setAttribute('aria-pressed',i===g));
+ view.querySelectorAll('[data-phase]').forEach((b,i)=>b.setAttribute('aria-pressed',i===phase));
+ view.querySelector('.jmRead').innerHTML='<strong>Grade '+grade+' · '+title+'</strong><span>'+[t.position,t.stabilize,t.hand,t.force][phase]+'</span>'
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-jm-next]');
+ if(b)show({page:'detail',id:b.dataset.jmNext})
+});
+
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const findItem=id=>items.find(item=>item.id===id);
 const modal=$('#modal'), body=$('#dialogBody');
@@ -4042,9 +4723,16 @@ function init(){
  $('#hintDog').innerHTML=logoArt(true);
  $('#tracks').innerHTML=('<i>'+icon('paw')+'</i>').repeat(3);
  $('.tabs').innerHTML=categories.map((title,i)=>'<button role="tab" id="tab'+i+'" data-tab="'+i+'" aria-controls="panel">'+icon(types[i])+title+'</button>').join('');
+ $('#tab5').lang='en';$('#tab5').setAttribute('aria-label','Joint Mobilization');
  drawMap();render();openSectionLink();window.addEventListener('hashchange',openSectionLink)
 }
 function openSectionLink(){
+ const joint=location.hash.match(/^#(?:mobilization|jm)(?:\/([a-z0-9-]+))?$/);
+ if(joint){
+  const t=jmLibrary.find(x=>x.slug===joint[1]);
+  if(modal.open)modal.close();
+  choose(t?.key||current,5);show(t?{page:'detail',id:t.id}:{page:'mobilization'});return
+ }
  const id=location.hash.match(/^#rom(?:\/([a-z0-9-]+))?$/);
  if(id){
   const r=romLibrary.find(t=>t.slug===id[1]);
@@ -4062,11 +4750,11 @@ function openSectionLink(){
   muscleMode=true;choose(entry.key,2);
   show({page:'detail',id:entry.id,drill:location.hash.startsWith('#mmt/')?5:2});return
  }
- const [,region,section]=location.hash.match(/^#([a-z]+)\/(exams|muscles|anatomy|conditions|exercises|rom)$/)||[];
+ const [,region,section]=location.hash.match(/^#([a-z]+)\/(exams|muscles|anatomy|conditions|exercises|rom|mobilization)$/)||[];
  if(!section||!Object.hasOwn(parts,region))return;
  if(modal.open)modal.close();
  muscleMode=section==='muscles';
- choose(region,{rom:4,exams:3,muscles:2,anatomy:2,conditions:1,exercises:0}[section],false);
+ choose(region,{mobilization:5,rom:4,exams:3,muscles:2,anatomy:2,conditions:1,exercises:0}[section],false);
  if(phone())requestAnimationFrame(()=>$('#guide').scrollIntoView({block:'start'}))
 }
 function drawMap(){
@@ -4091,19 +4779,19 @@ function card(item){
 }
 function render(){
  highlight();
- const [name,en]=parts[current],english=active===2||active===4;
+ const [name,en]=parts[current],english=active===2||active>=4;
  $('#partName').textContent=english?en:name;$('#partEn').textContent=english?'':en;
  $('#partName').lang=$('#panel').lang=$('#hintMsg').lang=english?'en':'zh-Hant';
- $('.safeLink').firstChild.textContent=active===4?'All ROM':active===2?'Safety':'安全須知';
- $('.hint').dataset.do=active===4?'rom':'safety';
- $('.return').lastChild.textContent=active===4?'Body map':'換部位';
- $('.return').lang=active===4?'en':'zh-Hant';
+ $('.safeLink').firstChild.textContent=active===5?'All techniques':active===4?'All ROM':active===2?'Safety':'安全須知';
+ $('.hint').dataset.do=active===5?'mobilization':active===4?'rom':'safety';
+ $('.return').lastChild.textContent=active>=4?'Body map':'換部位';
+ $('.return').lang=active>=4?'en':'zh-Hant';
  all('[data-tab]').forEach((b,i)=>{b.setAttribute('aria-selected',i===active);b.tabIndex=i===active?0:-1});
  $('#panel').setAttribute('aria-labelledby','tab'+active);
  $('#panel').innerHTML=panelMarkup();
- $('#hintMsg').innerHTML=active===4?'<b>Measuring motion</b>Select a direction to see the landmarks and movement. Never force a joint.':active===2?'<b>Muscle guide</b>Select a muscle to see its anatomy, manual muscle test (MMT) and exercises.':'<b>汪汪小提醒</b>'+ ['點選運動看動畫。若出現新疼痛或症狀加劇，請停止。','相似的症狀可能有不同原因，請由醫療人員診斷。','','檢查由臨床人員執行，單項結果無法確診。請勿自行加壓或反覆誘發症狀。'][active];
+ $('#hintMsg').innerHTML=active===5?'<b>Clinician education</b>Compare Maitland grades I–IV. Do not attempt joint mobilization on yourself or others.':active===4?'<b>Measuring motion</b>Select a direction to see the landmarks and movement. Never force a joint.':active===2?'<b>Muscle guide</b>Select a muscle to see its anatomy, manual muscle test (MMT) and exercises.':'<b>汪汪小提醒</b>'+ ['點選運動看動畫。若出現新疼痛或症狀加劇，請停止。','相似的症狀可能有不同原因，請由醫療人員診斷。','','檢查由臨床人員執行，單項結果無法確診。請勿自行加壓或反覆誘發症狀。'][active];
  if(active===0)all('.exercise').forEach(el=>{const btn=el.querySelector('[data-item]');const item=findItem(btn.dataset.item);btn.setAttribute('aria-label',item.name+'，查看動畫示範');cardPreview(el,keyFor(item))});
- $('#live').textContent=english?en+' · '+(active===4?'Range of Motion':'Anatomy'):name+'，'+categories[active];
+ $('#live').textContent=english?en+' · '+(active===5?'Joint Mobilization':active===4?'Range of Motion':'Anatomy'):name+'，'+categories[active];
  updateSaved()
 }
 function choose(key,t=active,jump=false){
@@ -4115,7 +4803,7 @@ function choose(key,t=active,jump=false){
 function updateSaved(){
  const count=$('#count');count.hidden=!saved.size;count.textContent=saved.size;
  all('[data-save]').forEach(b=>{
-  const id=b.dataset.save,on=saved.has(id),eng=[2,4].includes(findItem(id).tab),txt=eng?(on?'Unsave ':'Save '):(on?'取消收藏':'加入收藏');
+  const id=b.dataset.save,on=saved.has(id),eng=[2,4,5].includes(findItem(id).tab),txt=eng?(on?'Unsave ':'Save '):(on?'取消收藏':'加入收藏');
   b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',txt+findItem(id).name);
   if(b.querySelector('span'))b.querySelector('span').textContent=eng?(on?'Saved':'Save'):(on?'已收藏':'加入收藏')
  })
@@ -4125,7 +4813,7 @@ function toggle(id){
  if(saved.has(id))saved.delete(id);else saved.add(id);
  try{localStorage.setItem(storageKey,JSON.stringify([...saved]));persist=true}catch{persist=false}
  updateSaved();
- if(!modal.open)toast([2,4].includes(findItem(id).tab)?((saved.has(id)?'Saved':'Removed')+(persist?'':' · This visit only')):(saved.has(id)?'已加入收藏':'已取消收藏')+(persist?'':'（僅本次有效）'));
+ if(!modal.open)toast([2,4,5].includes(findItem(id).tab)?((saved.has(id)?'Saved':'Removed')+(persist?'':' · This visit only')):(saved.has(id)?'已加入收藏':'已取消收藏')+(persist?'':'（僅本次有效）'));
  if(modal.open&&screenState.page==='saved')show(screenState)
 }
 
@@ -4137,6 +4825,7 @@ const sourceList=(keys,english=false)=>'<div class="sourceList">'+[...new Set(ke
 const info=(title,txt,kind='cue')=>'<div class="'+kind+'"><b>'+title+'</b><p>'+txt+'</p></div>';
 const commonStop='若出現新的疼痛、原本症狀加劇或身體不適，請停止。';
 function details(item){
+ if(item.jm)return jmDetail(item);
  if(item.rom)return romDetail(item);
  if(item.tab>=2)return advancedDetail(item);
  const {key,tab,i,id,name,d,refs,desc}=item,region=parts[key];
@@ -4176,7 +4865,7 @@ function references(key){
  '<p class="small">起步次數主要採 NHS inform 的少量練習示例，肩後側伸展採 Mayo Clinic 時間。各來源的練習量和適用對象有別，卡片上的數字不能當作個人處方。理學檢查依疾病特徵選用特殊測試、活動度或功能評估，需合併病史及其他發現判讀。肌肉訓練依肌肉功能與衛教動作配對，放鬆指輕柔活動或伸展，無法單獨分離特定肌肉。英文肌肉資料查閱 UAMS 解剖表、Kenhub、TeachMeAnatomy 與 NCBI Bookshelf。圖中選取代表性附著位置，以各條目說明補充不同肌頭、部位與變異。插圖為原創教學示意。外部原文需連網查看。</p></details>'
 }
 function listRows(matches,canRemove=false){
- return '<div class="rows">'+matches.map(({id,i,tab,key,name,muscle,d})=>'<div class="row color'+i%3+'"><button data-item="'+id+'"><span class="rowIcon">'+icon(types[tab])+'</span><span><b>'+name+'</b><small>'+([2,4].includes(tab)?parts[key][1]:parts[key][0])+' · '+(muscle?'Muscle guide':tab===3?d[1]:categories[tab])+'</small></span><span class="rowEnd">'+icon('right')+'</span></button>'+(canRemove?'<button class="filled" data-save="'+id+'">'+icon('heart')+'</button>':'')+'</div>').join('')+'</div>'
+ return '<div class="rows">'+matches.map(({id,i,tab,key,name,muscle,d})=>'<div class="row color'+i%3+'"><button data-item="'+id+'"><span class="rowIcon">'+icon(types[tab])+'</span><span><b>'+name+'</b><small>'+([2,4,5].includes(tab)?parts[key][1]:parts[key][0])+' · '+(muscle?'Muscle guide':tab===3?d[1]:categories[tab])+'</small></span><span class="rowEnd">'+icon('right')+'</span></button>'+(canRemove?'<button class="filled" data-save="'+id+'">'+icon('heart')+'</button>':'')+'</div>').join('')+'</div>'
 }
 function savedPage(){
  if(!saved.size)return '<div class="empty">'+logoArt(true)+'<h3>還沒有收藏</h3><p>點一下卡片右上角的愛心，就能把它放在這裡。</p></div>';
@@ -4188,6 +4877,12 @@ function searchPage(){
 const normalize=t=>t.normalize('NFKC').toLowerCase().replace(/[\s’'\-]/g,'').replace(/痠/g,'酸').replace(/黏/g,'粘');
 function mmtQuery(q=''){return /mmt|manualmuscletesting|徒手肌力測試|肌力檢查/.test(normalize(q))}
 function searchResults(q){
+ if(/\bjm\b|mobili[sz]ation|maitland|鬆動/i.test(q)){
+  screenState.query=q;
+  const list=jmSelected(q);
+  $('#results').innerHTML='<div lang="en"><h3 role="status">Joint Mobilization · '+list.length+'</h3>'+listRows(list)+'</div>';
+  return
+ }
  if(/\brom\b|range of motion|goniometer|量角器|活動度|關節角度/i.test(q)){
   screenState.query=q;
   const list=romSelected(q);
@@ -4214,16 +4909,17 @@ function show(state,push=false){
  const {page,id,key=current,query=''}=state;
  const item=id?findItem(id):null;
  $('#prev').hidden=!historyStack.length;
- modal.classList.toggle('hasMuscle',!!item?.muscle||!!item?.rom||page==='rom');
- const en=item?.tab===2||page==='mmt'||page==='rom'||!!item?.rom;
+ modal.classList.toggle('hasMuscle',!!item?.muscle||!!item?.jm||page==='mobilization'||!!item?.rom||page==='rom');
+ const en=item?.tab===2||page==='mmt'||page==='rom'||!!item?.rom||page==='mobilization'||!!item?.jm;
  modal.lang=en?'en':'zh-Hant';
  $('#prev').setAttribute('aria-label',en?'Back':'返回');
  $('#modal [data-do=close]').setAttribute('aria-label',en?'Close':'關閉');
- $('#dialogTitle').textContent=item?item.name:{rom:'Range of Motion',mmt:'Manual Muscle Testing',search:'搜尋衛教內容',saved:'我的收藏',refs:'參考資料',safety:'安全須知'}[page];
- body.innerHTML=({rom:romIndex,mmt:mmtIndex,search:searchPage,saved:savedPage,refs:()=>references(key),safety:()=>safety(key),detail:()=>details(item)})[page]()
+ $('#dialogTitle').textContent=item?item.name:{mobilization:'Joint Mobilization',rom:'Range of Motion',mmt:'Manual Muscle Testing',search:'搜尋衛教內容',saved:'我的收藏',refs:'參考資料',safety:'安全須知'}[page];
+ body.innerHTML=({mobilization:jmIndex,rom:romIndex,mmt:mmtIndex,search:searchPage,saved:savedPage,refs:()=>references(key),safety:()=>safety(key),detail:()=>details(item)})[page]()
  if(!modal.open)modal.showModal();
  if(item&&item.tab===0)mountPlayer(item);
- if(item?.muscle||item?.tab===3||item?.rom)mountLab();
+ if(item?.muscle||item?.tab===3||item?.rom||item?.jm)mountLab();
+ if(page==='mobilization')filterJM(query,state.jmPart);
  if(page==='rom')filterROM(query,state.roPart);
  if(page==='mmt')filterMMT(query);
  if(page==='search'){
@@ -4253,7 +4949,7 @@ document.addEventListener('click',e=>{
    choose(d.region||item.key,item?.tab??active,true);
    if(!phone())$('#partName').focus({preventScroll:true})
  }
- if(['search','saved','refs','safety','mmt','rom'].includes(d.do))show({page:d.do,key:current});
+ if(['search','saved','refs','safety','mmt','rom','mobilization'].includes(d.do))show({page:d.do,key:current});
  if(d.do==='prev'&&historyStack.length)show(historyStack.pop());
  if(d.do==='close')modal.close();
  if(d.do==='map'){
